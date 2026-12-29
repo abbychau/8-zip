@@ -1,4 +1,4 @@
-/* 8-Zip landing page interactions: theme toggle, screenshot filter/lightbox, copy SHA-256. */
+/* 8-Zip landing page interactions: theme toggle, screenshot lightbox, copy SHA-256. */
 (function () {
   'use strict';
 
@@ -43,26 +43,8 @@
     });
   });
 
-  // Screenshot gallery filter (toggles Tailwind's `hidden` utility).
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot-card'));
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var filter = tab.getAttribute('data-filter');
-      tabs.forEach(function (t) {
-        var active = t === tab;
-        t.classList.toggle('tab-active', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      shots.forEach(function (shot) {
-        var show = filter === 'all' || shot.getAttribute('data-cat') === filter;
-        shot.classList.toggle('hidden', !show);
-      });
-    });
-  });
-
   // Screenshot lightbox.
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
   var modal = document.getElementById('shot-modal');
   var modalImg = document.getElementById('shot-modal-img');
   var modalTitle = document.getElementById('shot-modal-title');
