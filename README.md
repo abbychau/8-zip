@@ -4,9 +4,9 @@
 
 - **網站**：<https://abbychau.github.io/8-zip/>
 - **下載（Windows 10／11 x64，免安裝單一執行檔）**：[8zip.exe](https://github.com/abbychau/8-zip/releases/latest/download/8zip.exe)
-- **版本**：1.0（建置時間 2026-12-30 03:26:56 UTC+09:00）
-- **檔案大小**：6,982,656 bytes（約 6.66 MB）
-- **SHA-256**：`770eab39ba82c33cc858b164cb4d2d4add8573b11255ac9c8a8a5ca6b0b70c0d`
+- **版本**：1.0（建置時間 2026-12-30 04:35:23 UTC+09:00）
+- **檔案大小**：6,998,528 bytes（約 6.67 MB）
+- **SHA-256**：`744f7c4b5ec01c2e41bad8e48ac485a7fa330e3566badb69b0642a58e7d6b0aa`
 
 ## 8-Zip 是什麼？
 
