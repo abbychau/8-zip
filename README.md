@@ -17,20 +17,21 @@
 - 建立：ZIP（AES-256／舊字碼頁）、7Z（AES-256，含標頭加密）、TAR、TAR.GZ、TAR.BZ2、TAR.XZ、TAR.ZST，以及單檔 GZ／BZ2／XZ／ZST
 - 舊字碼頁 ZIP：Big5／GBK／Shift-JIS／EUC-KR 等自動偵測與手動切換，建立 ZIP 時可實際以舊字碼頁寫入檔名
 - 檔案關聯：6 大分類、28 種副檔名，自算有效 `UserChoice` 雜湊，一鍵套用並可整合檔案總管右鍵選單
-- 其他：拖放壓縮／解壓縮、解壓縮完成對話框（「打開資料夾」）、效能測試、路徑穿越（Zip Slip）防護、Per-Monitor V2 高 DPI
+- 拖放：把壓縮檔拖進視窗即解壓縮、拖入檔案或資料夾即開啟建立壓縮檔；也可以把清單中選取的檔案（包含壓縮檔內的項目）拖出到檔案總管或桌面
+- 其他：解壓縮完成對話框（「打開資料夾」）、效能測試、路徑穿越（Zip Slip）防護、Per-Monitor V2 高 DPI、關於視窗顯示建置時間
 
 ## 網站檔案
 
 | 檔案 | 說明 |
 |---|---|
 | `index.html` | 單頁網站（繁體中文） |
-| `app.css` | Tailwind CSS 4 + daisyUI 5 編譯後的樣式（自訂 light／dark 主題） |
-| `app.js` | 主題切換、捲動淡入、截圖篩選與燈箱、SHA-256 複製 |
+| `app.css` | Tailwind CSS 4 + daisyUI 5 編譯後的樣式（使用 daisyUI 內建 light／dark 原配色，無自訂主題或自訂元件） |
+| `app.js` | 主題切換、截圖篩選與燈箱、SHA-256 複製 |
 | `assets/shots/` | 8-Zip 實際執行畫面截圖（Windows 11、150% DPI） |
 | `assets/brand/` | 應用程式圖示、favicon、Apple Touch Icon 與 Open Graph 分享圖 |
 | `.nojekyll` | 停用 GitHub Pages 的 Jekyll 處理 |
 
-所有資源皆使用相對路徑，可直接以 `index.html` 開啟，或部署到任何子路徑。
+頁面所有樣式皆來自 daisyUI 元件（navbar、hero、menu、dropdown、btn、badge、card、stats、table、tabs、steps、alert、collapse、join、footer、modal、swap）與 Tailwind 工具類，沒有自訂 CSS 元件；所有資源皆使用相對路徑，可直接以 `index.html` 開啟，或部署到任何子路徑。
 
 ## 授權
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="light" class="no-js">
+<html lang="zh-Hant" data-theme="light" class="scroll-smooth">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,11 +30,9 @@
   <link rel="icon" type="image/png" href="assets/brand/logo-64.png" sizes="64x64" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
   <link rel="stylesheet" href="app.css" />
-  <link rel="preload" as="image" href="assets/shots/main.png" />
 
   <script>
     (function () {
-      document.documentElement.classList.remove('no-js');
       try {
         var stored = localStorage.getItem('8zip-theme');
         var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -44,623 +42,552 @@
   </script>
 </head>
 
-<body id="top" class="bg-base-100 text-base-content">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-content">跳到主要內容</a>
+<body class="bg-base-100 text-base-content">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-box focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-content">跳到主要內容</a>
 
   <!-- ===================== NAVBAR ===================== -->
-  <header id="site-nav" class="fixed inset-x-0 top-0 z-50 border-b border-base-300/60 bg-base-100/80 backdrop-blur-xl transition-shadow duration-300">
-    <div class="container-page">
-      <div class="navbar min-h-16 px-0">
-        <div class="navbar-start">
-          <a href="#top" class="flex items-center gap-2.5 rounded-xl px-1 py-1" aria-label="8-Zip 首頁">
-            <img src="assets/brand/logo.png" alt="8-Zip 圖示" width="36" height="36" class="h-9 w-9 rounded-xl shadow-sm" />
-            <span class="text-xl font-black tracking-tight">8-Zip</span>
-            <span class="badge badge-primary badge-sm font-semibold">v1.0</span>
-          </a>
-        </div>
+  <header class="sticky top-0 z-50 border-b border-base-300 bg-base-100">
+    <div class="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="navbar-start">
+        <a href="#top" class="flex items-center gap-2" aria-label="8-Zip 首頁">
+          <img src="assets/brand/logo.png" alt="8-Zip 圖示" width="36" height="36" class="h-9 w-9" />
+          <span class="text-xl font-bold">8-Zip</span>
+          <span class="badge badge-primary badge-sm">v1.0</span>
+        </a>
+      </div>
 
-        <nav class="navbar-center hidden lg:flex" aria-label="主要導覽">
-          <ul class="flex items-center gap-1 text-sm font-medium">
-            <li><a class="rounded-full px-3 py-1.5 text-base-content/70 transition hover:bg-base-200 hover:text-base-content" href="#features">功能特色</a></li>
-            <li><a class="rounded-full px-3 py-1.5 text-base-content/70 transition hover:bg-base-200 hover:text-base-content" href="#codepage">舊字碼頁</a></li>
-            <li><a class="rounded-full px-3 py-1.5 text-base-content/70 transition hover:bg-base-200 hover:text-base-content" href="#formats">支援格式</a></li>
-            <li><a class="rounded-full px-3 py-1.5 text-base-content/70 transition hover:bg-base-200 hover:text-base-content" href="#screens">畫面預覽</a></li>
-            <li><a class="rounded-full px-3 py-1.5 text-base-content/70 transition hover:bg-base-200 hover:text-base-content" href="#download">下載</a></li>
-            <li><a class="rounded-full px-3 py-1.5 text-base-content/70 transition hover:bg-base-200 hover:text-base-content" href="#faq">常見問題</a></li>
-          </ul>
-        </nav>
+      <nav class="navbar-center hidden lg:flex" aria-label="主要導覽">
+        <ul class="menu menu-horizontal px-1">
+          <li><a href="#features">功能特色</a></li>
+          <li><a href="#codepage">舊字碼頁</a></li>
+          <li><a href="#formats">支援格式</a></li>
+          <li><a href="#screens">畫面預覽</a></li>
+          <li><a href="#download">下載</a></li>
+          <li><a href="#faq">常見問題</a></li>
+        </ul>
+      </nav>
 
-        <div class="navbar-end gap-1.5">
-          <label class="swap swap-rotate btn btn-ghost btn-circle btn-sm" aria-label="切換淺色／深色主題" title="切換淺色／深色主題">
-            <input id="theme-toggle" type="checkbox" aria-label="深色模式" />
-            <svg class="swap-off h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            <svg class="swap-on h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </label>
+      <div class="navbar-end gap-1">
+        <label class="swap swap-rotate btn btn-ghost btn-circle btn-sm" aria-label="切換淺色／深色主題" title="切換淺色／深色主題">
+          <input id="theme-toggle" type="checkbox" aria-label="深色模式" />
+          <svg class="swap-off h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="swap-on h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </label>
 
-          <a href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener" class="btn btn-ghost btn-circle btn-sm" aria-label="GitHub 專案" title="GitHub 專案">
-            <svg class="h-5 w-5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
+        <a href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener" class="btn btn-ghost btn-circle btn-sm" aria-label="GitHub 專案" title="GitHub 專案">
+          <svg class="h-5 w-5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
 
-          <a href="#download" class="btn btn-primary btn-sm hidden rounded-full px-4 sm:inline-flex">下載</a>
+        <a href="#download" class="btn btn-primary btn-sm hidden sm:inline-flex">下載</a>
 
-          <div class="dropdown dropdown-end lg:hidden">
-            <div tabindex="0" role="button" class="btn btn-ghost btn-circle btn-sm" aria-label="開啟選單">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-            </div>
-            <ul tabindex="0" class="menu dropdown-content z-[60] mt-3 w-56 rounded-box border border-base-300 bg-base-100 p-2 shadow-xl">
-              <li><a href="#features">功能特色</a></li>
-              <li><a href="#codepage">舊字碼頁</a></li>
-              <li><a href="#formats">支援格式</a></li>
-              <li><a href="#screens">畫面預覽</a></li>
-              <li><a href="#download">下載</a></li>
-              <li><a href="#faq">常見問題</a></li>
-            </ul>
+        <div class="dropdown dropdown-end lg:hidden">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-circle btn-sm" aria-label="開啟選單">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </div>
+          <ul tabindex="0" class="menu dropdown-content z-[60] mt-3 w-56 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
+            <li><a href="#features">功能特色</a></li>
+            <li><a href="#codepage">舊字碼頁</a></li>
+            <li><a href="#formats">支援格式</a></li>
+            <li><a href="#screens">畫面預覽</a></li>
+            <li><a href="#download">下載</a></li>
+            <li><a href="#faq">常見問題</a></li>
+          </ul>
         </div>
       </div>
     </div>
   </header>
 
-  <main id="main" class="pt-16">
+  <main id="main">
     <!-- ===================== HERO ===================== -->
-    <section class="hero-surface">
-      <div class="container-page pb-10 pt-10 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
-        <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
-          <div class="reveal">
-            <span class="eyebrow">
-              <span class="inline-block h-1.5 w-1.5 rounded-full bg-secondary"></span>
-              Windows 原生 · Rust + Win32 · 免安裝
-            </span>
-
-            <h1 class="mt-5 text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl">
-              <span class="text-gradient">8-Zip</span>
-            </h1>
-            <p class="mt-3 text-2xl font-black leading-snug tracking-tight sm:text-3xl">
-              Windows 原生萬用壓縮／解壓縮工具
-            </p>
-            <p class="mt-5 max-w-xl text-base leading-relaxed text-base-content/70 sm:text-lg">
+    <section class="bg-base-200">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <span class="badge badge-primary badge-outline">Windows 原生 · Rust + Win32 · 免安裝</span>
+            <h1 class="mt-4 text-5xl font-bold tracking-tight sm:text-6xl">8-Zip</h1>
+            <p class="mt-2 text-2xl font-bold sm:text-3xl">Windows 原生萬用壓縮／解壓縮工具</p>
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-base-content/70 sm:text-lg">
               以 Rust 和真正的 Win32 控制項從零打造——沒有 Electron、沒有 WebView。
               開 ZIP、7Z、RAR、TAR、ISO、LHA、CAB、CPIO、APK 等 20+ 種格式，
               還能忠實解讀與寫入 Big5、Shift-JIS 等舊字碼頁 ZIP 檔名。
             </p>
-
-            <div class="mt-7 flex flex-wrap items-center gap-3">
-              <a href="#download" class="btn btn-primary btn-lg rounded-full shadow-lg shadow-primary/25">
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#download" class="btn btn-primary btn-lg">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
                 下載 8-Zip（Windows x64）
               </a>
-              <a href="#features" class="btn btn-outline btn-lg rounded-full">
+              <a href="#features" class="btn btn-outline btn-lg">
                 探索功能
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
               </a>
             </div>
-
-            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-base-content/60 sm:text-sm">
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-base-content/60">
               <span class="inline-flex items-center gap-1.5">
                 <svg class="h-4 w-4 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                 版本 1.0 · 單一執行檔
               </span>
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                建置時間 2026-12-30 03:26:56 (UTC+09:00)
-              </span>
+              <span>建置時間 2026-12-30 03:26:56 (UTC+09:00)</span>
             </div>
           </div>
 
-          <!-- Hero visual -->
-          <div class="reveal reveal-delay-1 relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div class="absolute -inset-5 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-primary/25 via-accent/20 to-secondary/25 blur-2xl" aria-hidden="true"></div>
-
-            <div class="mockup-window window-shadow border border-base-300 bg-base-300">
-              <div class="bg-base-100">
-                <img src="assets/shots/main.png" alt="8-Zip 主視窗：原生工具列、網址列、檔案清單與狀態列" width="1864" height="1262" class="block h-auto w-full" />
-              </div>
-            </div>
-
-            <!-- Floating chips -->
-            <div class="float-slow absolute -left-4 top-14 hidden items-center gap-2.5 rounded-2xl border border-base-300 bg-base-100/95 px-3 py-2 shadow-xl backdrop-blur md:flex">
-              <span class="grid h-8 w-8 place-items-center rounded-lg bg-secondary/15 text-secondary">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-              </span>
-              <div>
-                <p class="text-xs font-bold leading-tight">Big5 檔名</p>
-                <p class="text-[11px] leading-tight text-base-content/60">許功蓋-測試檔.txt ✓</p>
-              </div>
-            </div>
-
-            <div class="float-slower absolute -right-3 -top-5 hidden items-center gap-2 rounded-full border border-base-300 bg-base-100/95 px-3 py-1.5 shadow-xl backdrop-blur md:flex">
-              <span class="h-2 w-2 rounded-full bg-success"></span>
-              <span class="text-xs font-semibold">無 Electron · 無 WebView</span>
-            </div>
-
-            <div class="float-slower-2 absolute -bottom-7 left-6 hidden items-center gap-2.5 rounded-2xl border border-base-300 bg-base-100/95 px-3 py-2 shadow-xl backdrop-blur sm:flex">
-              <span class="grid h-8 w-8 place-items-center rounded-lg bg-primary/10 text-primary">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
-              </span>
-              <div>
-                <p class="text-xs font-bold leading-tight">多卷壓縮檔</p>
-                <p class="text-[11px] leading-tight text-base-content/60">.zip.001 · .part1.rar ✓</p>
-              </div>
-            </div>
-
-            <div class="float-slow absolute -bottom-8 right-2 hidden items-center gap-2 rounded-full border border-base-300 bg-base-100/95 px-3 py-1.5 shadow-xl backdrop-blur lg:flex">
-              <span class="text-xs font-semibold">ZIP</span><span class="text-base-content/30">·</span>
-              <span class="text-xs font-semibold">7Z</span><span class="text-base-content/30">·</span>
-              <span class="text-xs font-semibold">RAR</span><span class="text-base-content/30">·</span>
-              <span class="text-xs font-semibold">ISO</span><span class="text-base-content/30">·</span>
-              <span class="text-xs font-semibold">LHA</span><span class="text-base-content/30">·</span>
-              <span class="text-xs font-semibold">APK</span>
-            </div>
-          </div>
+          <figure class="rounded-box border border-base-300 bg-base-100 p-2 shadow-md">
+            <img src="assets/shots/main.png" alt="8-Zip 主視窗：原生工具列、網址列、檔案清單與狀態列" width="1864" height="1262" class="block h-auto w-full rounded-box" />
+          </figure>
         </div>
 
         <!-- Stats -->
-        <div class="reveal reveal-delay-2 mt-16 sm:mt-20">
-          <div class="stats stats-vertical w-full border border-base-300/70 bg-base-100/80 shadow-sm backdrop-blur sm:stats-horizontal">
-            <div class="stat">
-              <div class="stat-title text-xs font-semibold tracking-wide text-base-content/60">支援格式</div>
-              <div class="stat-value text-3xl font-black text-primary">20+</div>
-              <div class="stat-desc text-base-content/60">ZIP、7Z、RAR、ISO、LHA、CAB、CPIO…</div>
-            </div>
-            <div class="stat">
-              <div class="stat-title text-xs font-semibold tracking-wide text-base-content/60">檔案關聯</div>
-              <div class="stat-value text-3xl font-black text-primary">28</div>
-              <div class="stat-desc text-base-content/60">6 大分類，一鍵套用預設程式</div>
-            </div>
-            <div class="stat">
-              <div class="stat-title text-xs font-semibold tracking-wide text-base-content/60">介面語言</div>
-              <div class="stat-value text-3xl font-black text-primary">4</div>
-              <div class="stat-desc text-base-content/60">繁中・English・简中・日本語</div>
-            </div>
-            <div class="stat">
-              <div class="stat-title text-xs font-semibold tracking-wide text-base-content/60">WebView／Electron</div>
-              <div class="stat-value text-3xl font-black text-secondary">0</div>
-              <div class="stat-desc text-base-content/60">100% 原生 Win32 控制項</div>
-            </div>
+        <div class="stats stats-vertical mt-12 w-full border border-base-300 bg-base-100 shadow-sm sm:stats-horizontal">
+          <div class="stat">
+            <div class="stat-title text-base-content/60">支援格式</div>
+            <div class="stat-value text-primary">20+</div>
+            <div class="stat-desc text-base-content/60">ZIP、7Z、RAR、ISO、LHA、CAB、CPIO…</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title text-base-content/60">檔案關聯</div>
+            <div class="stat-value text-primary">28</div>
+            <div class="stat-desc text-base-content/60">6 大分類，一鍵套用預設程式</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title text-base-content/60">介面語言</div>
+            <div class="stat-value text-primary">4</div>
+            <div class="stat-desc text-base-content/60">繁中・English・简中・日本語</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title text-base-content/60">WebView／Electron</div>
+            <div class="stat-value text-secondary">0</div>
+            <div class="stat-desc text-base-content/60">100% 原生 Win32 控制項</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================== FEATURES ===================== -->
-    <section id="features" class="bg-base-200/60 py-20 sm:py-28">
-      <div class="container-page">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <span class="eyebrow">Features · 功能特色</span>
-          <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">為 Windows 而生的壓縮工具</h2>
+    <section id="features" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="badge badge-outline">功能特色</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">為 Windows 而生的壓縮工具</h2>
           <p class="mt-4 text-base leading-relaxed text-base-content/70">
             由 Rust 重寫的原生體驗：啟動快、介面回饋直接，還把 7-Zip 較弱的一環——ZIP 舊字碼頁——做到最好。
           </p>
         </div>
 
-        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <!-- 1 -->
-          <article class="reveal card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-            <div class="card-body gap-3 p-6">
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="card bg-base-200">
+            <div class="card-body gap-3">
               <div class="flex items-start justify-between gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary">
+                <span class="flex h-11 w-11 items-center justify-center rounded-box bg-primary text-primary-content">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M8 22h8"/><path d="M12 18v4"/></svg>
                 </span>
-                <span class="badge badge-soft badge-primary badge-sm">原生 Win32</span>
+                <span class="badge badge-primary badge-sm">原生 Win32</span>
               </div>
-              <h3 class="card-title text-lg font-bold">100% 原生 Win32 介面</h3>
+              <h3 class="card-title text-lg">100% 原生 Win32 介面</h3>
               <p class="text-sm leading-relaxed text-base-content/70">
-                工具列是 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">ToolbarWindow32</code>、清單是 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">SysListView32</code>、選單與對話框全部原生；Per-Monitor V2 高 DPI 清晰渲染，沒有 WebView、沒有 Chromium。
+                工具列是 <code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">ToolbarWindow32</code>、清單是 <code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">SysListView32</code>、選單與對話框全部原生；Per-Monitor V2 高 DPI 清晰渲染，沒有 WebView、沒有 Chromium。
               </p>
             </div>
           </article>
 
-          <!-- 2 -->
-          <article class="reveal reveal-delay-1 card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-            <div class="card-body gap-3 p-6">
+          <article class="card bg-base-200">
+            <div class="card-body gap-3">
               <div class="flex items-start justify-between gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-xl bg-secondary/15 text-secondary">
+                <span class="flex h-11 w-11 items-center justify-center rounded-box bg-secondary text-secondary-content">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
                 </span>
-                <span class="badge badge-soft badge-secondary badge-sm">Big5 · Shift-JIS</span>
+                <span class="badge badge-secondary badge-sm">Big5 · Shift-JIS</span>
               </div>
-              <h3 class="card-title text-lg font-bold">舊字碼頁 ZIP 救星</h3>
+              <h3 class="card-title text-lg">舊字碼頁 ZIP 救星</h3>
               <p class="text-sm leading-relaxed text-base-content/70">
                 自動偵測 Big5、GBK、Shift-JIS、EUC-KR 等舊編碼，也能用「字碼頁」按鈕手動切換；建立 ZIP 時更可實際以舊字碼頁寫入檔名，讓舊 Windows 與舊工具不再亂碼。
               </p>
             </div>
           </article>
 
-          <!-- 3 -->
-          <article class="reveal reveal-delay-2 card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-            <div class="card-body gap-3 p-6">
+          <article class="card bg-base-200">
+            <div class="card-body gap-3">
               <div class="flex items-start justify-between gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-xl bg-accent/15 text-accent">
+                <span class="flex h-11 w-11 items-center justify-center rounded-box bg-accent text-accent-content">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
                 </span>
-                <span class="badge badge-soft badge-accent badge-sm">20+ 格式</span>
+                <span class="badge badge-accent badge-sm">20+ 格式</span>
               </div>
-              <h3 class="card-title text-lg font-bold">連舊封存都開得</h3>
+              <h3 class="card-title text-lg">連舊封存都開得</h3>
               <p class="text-sm leading-relaxed text-base-content/70">
                 ZIP、7Z、RAR（含多卷）、TAR 系列、ISO、LHA／LZH、CAB、CPIO、LZMA、LZ4、Brotli；APK、JAR、EPUB、CBZ、XPI、IPA、CRX 等 ZIP 容器自動以檔頭辨識，直接開、直接解。
               </p>
             </div>
           </article>
 
-          <!-- 4 -->
-          <article class="reveal card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-            <div class="card-body gap-3 p-6">
+          <article class="card bg-base-200">
+            <div class="card-body gap-3">
               <div class="flex items-start justify-between gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-xl bg-success/15 text-success">
+                <span class="flex h-11 w-11 items-center justify-center rounded-box bg-success text-success-content">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
                 </span>
-                <span class="badge badge-soft badge-success badge-sm">11 種建立格式</span>
+                <span class="badge badge-success badge-sm">11 種建立格式</span>
               </div>
-              <h3 class="card-title text-lg font-bold">建立壓縮檔也講究</h3>
+              <h3 class="card-title text-lg">建立壓縮檔也講究</h3>
               <p class="text-sm leading-relaxed text-base-content/70">
-                ZIP（AES-256／舊字碼頁）、7Z（AES-256 含標頭加密）、TAR、TAR.GZ、TAR.BZ2、TAR.XZ、TAR.ZST，以及單檔 GZ／BZ2／XZ／ZST。單檔格式保留完整原檔名（<code class="rounded bg-base-200 px-1 py-0.5 text-xs">note.txt.gz</code>）。
+                ZIP（AES-256／舊字碼頁）、7Z（AES-256 含標頭加密）、TAR、TAR.GZ、TAR.BZ2、TAR.XZ、TAR.ZST，以及單檔 GZ／BZ2／XZ／ZST。單檔格式保留完整原檔名（<code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">note.txt.gz</code>）。
               </p>
             </div>
           </article>
 
-          <!-- 5 -->
-          <article class="reveal reveal-delay-1 card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-            <div class="card-body gap-3 p-6">
+          <article class="card bg-base-200">
+            <div class="card-body gap-3">
               <div class="flex items-start justify-between gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary">
+                <span class="flex h-11 w-11 items-center justify-center rounded-box bg-primary text-primary-content">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 </span>
-                <span class="badge badge-soft badge-primary badge-sm">6 大分類 · 28 種</span>
+                <span class="badge badge-primary badge-sm">6 大分類 · 28 種</span>
               </div>
-              <h3 class="card-title text-lg font-bold">檔案關聯 × 右鍵選單</h3>
+              <h3 class="card-title text-lg">檔案關聯 × 右鍵選單</h3>
               <p class="text-sm leading-relaxed text-base-content/70">
-                選項內以分類清單勾選要由 8-Zip 開啟的類型，自算有效的 Windows <code class="rounded bg-base-200 px-1 py-0.5 text-xs">UserChoice</code> 雜湊，一鍵套用；還能在檔案總管右鍵選單加入「8-Zip」子選單與解壓縮、測試動詞。
+                選項內以分類清單勾選要由 8-Zip 開啟的類型，自算有效的 Windows <code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">UserChoice</code> 雜湊，一鍵套用；還能在檔案總管右鍵選單加入「8-Zip」子選單與解壓縮、測試動詞。
               </p>
             </div>
           </article>
 
-          <!-- 6 -->
-          <article class="reveal reveal-delay-2 card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-            <div class="card-body gap-3 p-6">
+          <article class="card bg-base-200">
+            <div class="card-body gap-3">
               <div class="flex items-start justify-between gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-xl bg-warning/15 text-warning">
+                <span class="flex h-11 w-11 items-center justify-center rounded-box bg-neutral text-neutral-content">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 </span>
-                <span class="badge badge-soft badge-warning badge-sm">4 種語言</span>
+                <span class="badge badge-neutral badge-sm">4 種語言</span>
               </div>
-              <h3 class="card-title text-lg font-bold">多卷・拖放・四語介面</h3>
+              <h3 class="card-title text-lg">多卷・拖放・四語介面</h3>
               <p class="text-sm leading-relaxed text-base-content/70">
-                <code class="rounded bg-base-200 px-1 py-0.5 text-xs">.zip.001</code>／<code class="rounded bg-base-200 px-1 py-0.5 text-xs">.7z.001</code>／<code class="rounded bg-base-200 px-1 py-0.5 text-xs">.part1.rar</code> 多卷自動接續；拖放即可壓縮或解壓縮；繁中、English、简体中文、日本語即時切換，連右鍵選單文字都跟隨。
+                <code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">.zip.001</code>／<code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">.7z.001</code>／<code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">.part1.rar</code> 多卷自動接續；拖放即可壓縮、解壓縮或把選取的檔案拖出到檔案總管；繁中、English、简体中文、日本語即時切換。
               </p>
             </div>
           </article>
         </div>
 
-        <!-- Extra feature pills -->
-        <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-2.5 text-sm">
-          <span class="text-xs font-semibold uppercase tracking-wider text-base-content/50">還有更多</span>
-          <span class="badge badge-outline badge-lg gap-1.5 border-base-300 bg-base-100"><span class="text-success">✓</span> 拖放壓縮／解壓縮</span>
-          <span class="badge badge-outline badge-lg gap-1.5 border-base-300 bg-base-100"><span class="text-success">✓</span> 解壓縮完成對話框「打開資料夾」</span>
-          <span class="badge badge-outline badge-lg gap-1.5 border-base-300 bg-base-100"><span class="text-success">✓</span> 效能測試（Benchmark）</span>
-          <span class="badge badge-outline badge-lg gap-1.5 border-base-300 bg-base-100"><span class="text-success">✓</span> 路徑穿越（Zip Slip）防護</span>
-          <span class="badge badge-outline badge-lg gap-1.5 border-base-300 bg-base-100"><span class="text-success">✓</span> Per-Monitor V2 高 DPI</span>
-          <span class="badge badge-outline badge-lg gap-1.5 border-base-300 bg-base-100"><span class="text-success">✓</span> 密碼（ZIP AES／ZipCrypto、7Z、RAR）</span>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <span class="text-sm font-semibold text-base-content/60">還有更多：</span>
+          <span class="badge badge-outline">拖放壓縮／解壓縮</span>
+          <span class="badge badge-outline">解壓縮完成對話框「打開資料夾」</span>
+          <span class="badge badge-outline">效能測試（Benchmark）</span>
+          <span class="badge badge-outline">路徑穿越（Zip Slip）防護</span>
+          <span class="badge badge-outline">Per-Monitor V2 高 DPI</span>
+          <span class="badge badge-outline">密碼（ZIP AES／ZipCrypto、7Z、RAR）</span>
         </div>
       </div>
     </section>
 
     <!-- ===================== CODE PAGES ===================== -->
-    <section id="codepage" class="py-20 sm:py-28">
-      <div class="container-page">
-        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div class="reveal">
-            <span class="eyebrow">Code Pages · 舊字碼頁</span>
-            <h2 class="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+    <section id="codepage" class="bg-base-200 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <span class="badge badge-outline">舊字碼頁</span>
+            <h2 class="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               看得懂 <span class="text-primary">Big5</span>、<span class="text-primary">Shift-JIS</span> 的 ZIP 檔名
             </h2>
-            <p class="mt-5 text-base leading-relaxed text-base-content/70">
+            <p class="mt-4 text-base leading-relaxed text-base-content/70">
               ZIP 規格只靠一個「UTF-8 旗標」分辨 Unicode 與否；沒有旗標的檔名是原始位元組——舊中文 Windows 用 Big5（CP950）、簡體用 GBK（CP936）、日文用 Shift-JIS（CP932）、韓文用 EUC-KR（CP949）。
               8-Zip 會先尊重 UTF-8 與 Info-ZIP Unicode Path Extra Field，沒有的話就以語言模型評分自動挑出最可能的編碼，也可以手動指定。
             </p>
 
-            <ul class="mt-6 space-y-3 text-sm sm:text-base">
+            <ul class="mt-5 space-y-3 text-sm sm:text-base">
               <li class="flex gap-3">
-                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-success/15 text-success"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span><strong class="font-bold">自動偵測</strong>：Big5、GBK、Shift-JIS、EUC-KR、Windows-1252、CP866、CP437，狀態列直接顯示「ZIP · 自動 → Big5 (CP950)」。</span>
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span><strong>自動偵測</strong>：Big5、GBK、Shift-JIS、EUC-KR、Windows-1252、CP866、CP437，狀態列直接顯示「ZIP · 自動 → Big5 (CP950)」。</span>
               </li>
               <li class="flex gap-3">
-                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-success/15 text-success"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span><strong class="font-bold">手動切換</strong>：工具列「字碼頁」按鈕即時切換 13 種以上選項，ZIP 與 LHA／LZH 皆可用，選取狀態與目前資料夾盡量保留。</span>
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span><strong>手動切換</strong>：工具列「字碼頁」按鈕即時切換 13 種以上選項，ZIP 與 LHA／LZH 皆可用。</span>
               </li>
               <li class="flex gap-3">
-                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-success/15 text-success"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span><strong class="font-bold">寫入舊字碼頁 ZIP</strong>：建立 ZIP 時可選 Big5、GBK、Shift-JIS、EUC-KR、GB18030 等，檔名以所選編碼寫入且<em>不設</em> UTF-8 旗標。</span>
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span><strong>寫入舊字碼頁 ZIP</strong>：建立 ZIP 時可選 Big5、GBK、Shift-JIS、EUC-KR、GB18030 等，檔名以所選編碼寫入且不設 UTF-8 旗標。</span>
               </li>
               <li class="flex gap-3">
-                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-success/15 text-success"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span><strong class="font-bold">DBCS 反斜線尾位元組</strong>：Big5 的「許、功、蓋」尾位元組是 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">0x5C</code>（<code class="rounded bg-base-200 px-1 py-0.5 text-xs">\</code>），8-Zip 先解碼再切分路徑，不會誤判成資料夾。</span>
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span><strong>DBCS 反斜線尾位元組</strong>：Big5 的「許、功、蓋」尾位元組是 <code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">0x5C</code>（<code class="rounded-box bg-base-300 px-1 py-0.5 text-xs">\</code>），8-Zip 先解碼再切分路徑，不會誤判成資料夾。</span>
               </li>
             </ul>
 
-            <div class="mt-6 flex flex-wrap gap-2">
-              <span class="badge badge-outline border-base-300 bg-base-100">Big5 CP950</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">GBK CP936</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">Shift-JIS CP932</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">EUC-KR CP949</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">GB18030</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">EUC-JP</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">CP866</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">Windows-1252</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">CP1250</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">CP874</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">CP437</span>
-              <span class="badge badge-outline border-base-300 bg-base-100">系統 ANSI</span>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="badge badge-outline">Big5 CP950</span>
+              <span class="badge badge-outline">GBK CP936</span>
+              <span class="badge badge-outline">Shift-JIS CP932</span>
+              <span class="badge badge-outline">EUC-KR CP949</span>
+              <span class="badge badge-outline">GB18030</span>
+              <span class="badge badge-outline">EUC-JP</span>
+              <span class="badge badge-outline">CP866</span>
+              <span class="badge badge-outline">Windows-1252</span>
+              <span class="badge badge-outline">CP1250</span>
+              <span class="badge badge-outline">CP874</span>
+              <span class="badge badge-outline">CP437</span>
+              <span class="badge badge-outline">系統 ANSI</span>
             </div>
           </div>
 
-          <div class="reveal reveal-delay-1 relative">
-            <div class="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-secondary/20 via-primary/15 to-accent/20 blur-2xl" aria-hidden="true"></div>
-            <figure class="overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-xl">
-              <img src="assets/shots/codepage-menu.png" alt="8-Zip 工具列的字碼頁快顯選單，顯示目前自動偵測結果與可手動切換的編碼清單" width="1372" height="720" class="block h-auto w-full" />
-              <figcaption class="flex items-center gap-2 border-t border-base-300 bg-base-200/70 px-4 py-3 text-xs text-base-content/70">
-                <span class="inline-block h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                工具列「字碼頁」快顯選單：最上方顯示目前偵測結果，手動指定時按鈕圖示會加上小藍點提示。
-              </figcaption>
-            </figure>
-          </div>
+          <figure class="card overflow-hidden border border-base-300 bg-base-100 shadow-sm">
+            <img src="assets/shots/codepage-menu.png" alt="8-Zip 工具列的字碼頁快顯選單，顯示目前自動偵測結果與可手動切換的編碼清單" width="1372" height="720" class="block h-auto w-full" />
+            <figcaption class="border-t border-base-300 px-4 py-3 text-xs text-base-content/60">
+              工具列「字碼頁」快顯選單：最上方顯示目前偵測結果，手動指定時按鈕圖示會加上小藍點提示。
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- ===================== FORMATS ===================== -->
-    <section id="formats" class="bg-base-200/60 py-20 sm:py-28">
-      <div class="container-page">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <span class="eyebrow">Formats · 支援格式</span>
-          <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">壓縮、封存、光碟映像，一次搞定</h2>
+    <section id="formats" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="badge badge-outline">支援格式</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">壓縮、封存、光碟映像，一次搞定</h2>
           <p class="mt-4 text-base leading-relaxed text-base-content/70">
             瀏覽、解壓縮、完整性測試與建立的完整對照。所有格式皆以檔案內容（magic bytes）優先辨識，不單靠副檔名。
           </p>
         </div>
 
-        <div class="reveal reveal-delay-1 mt-11 overflow-x-auto rounded-2xl border border-base-300 bg-base-100 shadow-sm">
-          <table class="table table-md">
+        <div class="mt-9 overflow-x-auto rounded-box border border-base-300 bg-base-100">
+          <table class="table">
             <thead>
-              <tr class="bg-base-200/60 text-base-content/70">
-                <th class="w-[38%] pl-5">格式</th>
+              <tr>
+                <th class="w-[38%]">格式</th>
                 <th class="text-center whitespace-nowrap">解壓縮／測試</th>
                 <th class="text-center whitespace-nowrap">建立</th>
-                <th class="hidden pr-5 md:table-cell">備註</th>
+                <th class="hidden md:table-cell">備註</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5">
+              <tr>
+                <td>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="badge badge-primary badge-soft font-bold">ZIP</span>
+                    <span class="badge badge-primary font-semibold">ZIP</span>
                     <span class="text-xs text-base-content/60">ZIPX・APK・JAR・EPUB・CBZ・XPI・IPA・CRX</span>
                   </div>
                 </td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">Store、Deflate、Deflate64、BZip2、Zstd、LZMA、XZ；AES-256 建立與解密、舊字碼頁；CRX 略過 Cr24 標頭</td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">Store、Deflate、Deflate64、BZip2、Zstd、LZMA、XZ；AES-256 建立與解密、舊字碼頁；CRX 略過 Cr24 標頭</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5"><span class="badge badge-primary badge-soft font-bold">7Z</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">LZMA／LZMA2、BCJ 濾鏡、AES-256（含標頭加密）；建立使用 COPY 或 LZMA2</td>
+              <tr>
+                <td><span class="badge badge-primary font-semibold">7Z</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">LZMA／LZMA2、BCJ 濾鏡、AES-256（含標頭加密）；建立使用 COPY 或 LZMA2</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5"><span class="badge badge-primary badge-soft font-bold">RAR</span> <span class="text-xs text-base-content/60">RAR4／RAR5，含多卷 .partN.rar</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">加密檔頭與內容加密；開啟任一分卷自動改用第一卷</td>
+              <tr>
+                <td><span class="badge badge-primary font-semibold">RAR</span> <span class="text-xs text-base-content/60">RAR4／RAR5，含多卷 .partN.rar</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="text-base-content/40">—</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">加密檔頭與內容加密；開啟任一分卷自動改用第一卷</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5">
+              <tr>
+                <td>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="badge badge-primary badge-soft font-bold">TAR</span>
+                    <span class="badge badge-primary font-semibold">TAR</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">TAR.GZ</span>
+                    <span class="badge badge-primary font-semibold">TAR.GZ</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">TAR.BZ2</span>
+                    <span class="badge badge-primary font-semibold">TAR.BZ2</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">TAR.XZ</span>
+                    <span class="badge badge-primary font-semibold">TAR.XZ</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">TAR.ZST</span>
+                    <span class="badge badge-primary font-semibold">TAR.ZST</span>
                   </div>
                 </td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">五種皆可建立並支援壓縮等級；略過符號連結等特殊項目</td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">五種皆可建立並支援壓縮等級；略過符號連結等特殊項目</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5">
+              <tr>
+                <td>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="badge badge-primary badge-soft font-bold">GZ</span>
+                    <span class="badge badge-primary font-semibold">GZ</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">BZ2</span>
+                    <span class="badge badge-primary font-semibold">BZ2</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">XZ</span>
+                    <span class="badge badge-primary font-semibold">XZ</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">ZST</span>
+                    <span class="badge badge-primary font-semibold">ZST</span>
                     <span class="text-xs text-base-content/60">單一檔案</span>
                   </div>
                 </td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">建立僅接受單一檔案，保留完整原檔名（<code class="rounded bg-base-200 px-1 py-0.5 text-xs">note.txt.gz</code>）</td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">建立僅接受單一檔案，保留完整原檔名（<code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">note.txt.gz</code>）</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5">
+              <tr>
+                <td>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="badge badge-primary badge-soft font-bold">LZMA</span>
+                    <span class="badge badge-primary font-semibold">LZMA</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">LZ4</span>
+                    <span class="badge badge-primary font-semibold">LZ4</span>
                     <span class="text-base-content/30">·</span>
-                    <span class="badge badge-primary badge-soft font-bold">Brotli</span>
+                    <span class="badge badge-primary font-semibold">Brotli</span>
                     <span class="text-xs text-base-content/60">單一檔案</span>
                   </div>
                 </td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">LZMA-Alone、LZ4 Frame、Brotli 解壓縮與測試</td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="text-base-content/40">—</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">LZMA-Alone、LZ4 Frame、Brotli 解壓縮與測試</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5"><span class="badge badge-primary badge-soft font-bold">LHA／LZH</span> <span class="text-xs text-base-content/60">.lha・.lzh</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">Shift-JIS／Big5／GBK 檔名自動偵測、CRC-16 驗證；字碼頁可手動切換</td>
+              <tr>
+                <td><span class="badge badge-primary font-semibold">LHA／LZH</span> <span class="text-xs text-base-content/60">.lha・.lzh</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="text-base-content/40">—</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">Shift-JIS／Big5／GBK 檔名自動偵測、CRC-16 驗證；字碼頁可手動切換</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5"><span class="badge badge-primary badge-soft font-bold">CAB</span> <span class="text-xs text-base-content/60">.cab</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">未壓縮、MSZIP、LZX（Quantum 僅列出）</td>
+              <tr>
+                <td><span class="badge badge-primary font-semibold">CAB</span> <span class="text-xs text-base-content/60">.cab</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="text-base-content/40">—</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">未壓縮、MSZIP、LZX（Quantum 僅列出）</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5"><span class="badge badge-primary badge-soft font-bold">CPIO</span> <span class="text-xs text-base-content/60">.cpio・.cpio.gz／.bz2／.xz／.zst</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">newc（070701）、crc（070702，含 checksum 驗證）、odc（070707）</td>
+              <tr>
+                <td><span class="badge badge-primary font-semibold">CPIO</span> <span class="text-xs text-base-content/60">.cpio・.cpio.gz／.bz2／.xz／.zst</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="text-base-content/40">—</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">newc（070701）、crc（070702，含 checksum 驗證）、odc（070707）</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5"><span class="badge badge-primary badge-soft font-bold">ISO</span> <span class="text-xs text-base-content/60">光碟映像，唯讀</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">ISO 9660／Joliet／Rock Ridge、multi-extent 檔案；UDF-only 檔案不列出</td>
+              <tr>
+                <td><span class="badge badge-primary font-semibold">ISO</span> <span class="text-xs text-base-content/60">光碟映像，唯讀</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="text-base-content/40">—</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">ISO 9660／Joliet／Rock Ridge、multi-extent 檔案；UDF-only 檔案不列出</td>
               </tr>
-              <tr class="hover:bg-base-200/50">
-                <td class="pl-5"><span class="badge badge-primary badge-soft font-bold">多卷</span> <span class="text-xs text-base-content/60">.zip.001・.7z.001・.tar.*.001・.partN.rar</span></td>
-                <td class="text-center"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
-                <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="hidden pr-5 text-sm text-base-content/70 md:table-cell">開啟任一編號分卷都會自動從第一卷開始讀取；可瀏覽、解壓縮與測試</td>
+              <tr>
+                <td><span class="badge badge-primary font-semibold">多卷</span> <span class="text-xs text-base-content/60">.zip.001・.7z.001・.tar.*.001・.partN.rar</span></td>
+                <td class="text-center"><span class="inline-flex items-center gap-1 text-sm font-medium text-success"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可</span></td>
+                <td class="text-center"><span class="text-base-content/40">—</span></td>
+                <td class="hidden text-sm text-base-content/70 md:table-cell">開啟任一編號分卷都會自動從第一卷開始讀取；可瀏覽、解壓縮與測試</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="reveal mt-5 flex flex-col gap-2 text-xs leading-relaxed text-base-content/60 sm:flex-row sm:items-center sm:justify-between sm:text-sm">
-          <p>＊ 以 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">PK</code> 檔頭建立的 ZIP 容器（例如 DOCX、XLSX、PPTX、ODT、XAPK、APKS）同樣可直接開啟與解壓縮。</p>
-          <p>＊ 未支援建立 RAR、LHA、CAB、CPIO、ISO、LZMA、LZ4、Brotli。</p>
-        </div>
+        <p class="mt-4 text-xs leading-relaxed text-base-content/60 sm:text-sm">
+          ＊ 以 <code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">PK</code> 檔頭建立的 ZIP 容器（例如 DOCX、XLSX、PPTX、ODT、XAPK、APKS）同樣可直接開啟與解壓縮。
+          ＊ 未支援建立 RAR、LHA、CAB、CPIO、ISO、LZMA、LZ4、Brotli。
+        </p>
       </div>
     </section>
 
     <!-- ===================== SCREENSHOTS ===================== -->
-    <section id="screens" class="py-20 sm:py-28">
-      <div class="container-page">
-        <div class="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+    <section id="screens" class="bg-base-200 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
           <div class="max-w-2xl">
-            <span class="eyebrow">Screenshots · 畫面預覽</span>
-            <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">真實的原生介面</h2>
-            <p class="mt-4 text-base leading-relaxed text-base-content/70">
+            <span class="badge badge-outline">畫面預覽</span>
+            <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">真實的原生介面</h2>
+            <p class="mt-3 text-base leading-relaxed text-base-content/70">
               所有截圖皆為 8-Zip 實際執行畫面（Windows 11、150% DPI）。點擊圖片可放大檢視。
             </p>
           </div>
-          <div class="tabs tabs-box w-full max-w-xl flex-wrap bg-base-200/70 p-1.5 md:w-auto" role="tablist" aria-label="截圖分類">
-            <button type="button" class="tab tab-active flex-1 whitespace-nowrap" role="tab" aria-selected="true" data-filter="all">全部</button>
-            <button type="button" class="tab flex-1 whitespace-nowrap" role="tab" aria-selected="false" data-filter="ui">主視窗與選項</button>
-            <button type="button" class="tab flex-1 whitespace-nowrap" role="tab" aria-selected="false" data-filter="dialog">對話框</button>
-            <button type="button" class="tab flex-1 whitespace-nowrap" role="tab" aria-selected="false" data-filter="shell">檔案總管</button>
+          <div class="tabs tabs-box flex-wrap bg-base-100" role="tablist" aria-label="截圖分類">
+            <button type="button" class="tab tab-active whitespace-nowrap" role="tab" aria-selected="true" data-filter="all">全部</button>
+            <button type="button" class="tab whitespace-nowrap" role="tab" aria-selected="false" data-filter="ui">主視窗與選項</button>
+            <button type="button" class="tab whitespace-nowrap" role="tab" aria-selected="false" data-filter="dialog">對話框</button>
+            <button type="button" class="tab whitespace-nowrap" role="tab" aria-selected="false" data-filter="shell">檔案總管</button>
           </div>
         </div>
 
-        <div id="shots-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- shots are injected as static markup below -->
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal sm:col-span-2" data-cat="ui" data-src="assets/shots/main.png" data-title="主視窗" data-caption="原生工具列、可編輯網址列、詳細資料清單與狀態列；工具列下方以既有間隙加入細分隔線。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5 sm:aspect-[16/9]">
-              <img src="assets/shots/main.png" alt="8-Zip 主視窗截圖" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+        <div id="shots-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left sm:col-span-2" data-cat="ui" data-src="assets/shots/main.png" data-title="主視窗" data-caption="原生工具列、可編輯網址列、詳細資料清單與狀態列；工具列下方以既有間隙加入細分隔線。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3 sm:aspect-[16/9]">
+              <img src="assets/shots/main.png" alt="8-Zip 主視窗截圖" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">主視窗</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">原生工具列・網址列・清單・狀態列</p>
+              <p class="text-xs text-base-content/60">原生工具列・網址列・清單・狀態列</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal" data-cat="ui" data-src="assets/shots/main-en.png" data-title="English 介面" data-caption="介面語言可即時切換：English、繁體中文、简体中文、日本語。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5">
-              <img src="assets/shots/main-en.png" alt="8-Zip 英文介面主視窗截圖" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left" data-cat="ui" data-src="assets/shots/main-en.png" data-title="English 介面" data-caption="介面語言可即時切換：English、繁體中文、简体中文、日本語。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3">
+              <img src="assets/shots/main-en.png" alt="8-Zip 英文介面主視窗截圖" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">English 介面</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">四種語言即時切換，選單與工具提示同步</p>
+              <p class="text-xs text-base-content/60">四種語言即時切換，選單與工具提示同步</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal" data-cat="ui" data-src="assets/shots/main-ja.png" data-title="日本語介面" data-caption="日本語介面：選單、工具列、欄位標題與狀態列全部跟隨語言設定。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5">
-              <img src="assets/shots/main-ja.png" alt="8-Zip 日文介面主視窗截圖" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left" data-cat="ui" data-src="assets/shots/main-ja.png" data-title="日本語介面" data-caption="日本語介面：選單、工具列、欄位標題與狀態列全部跟隨語言設定。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3">
+              <img src="assets/shots/main-ja.png" alt="8-Zip 日文介面主視窗截圖" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">日本語介面</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">工具提示與右鍵選單文字同步翻譯</p>
+              <p class="text-xs text-base-content/60">工具提示與右鍵選單文字同步翻譯</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal" data-cat="ui" data-src="assets/shots/options-assoc.png" data-title="選項 → 檔案關聯" data-caption="6 大分類、28 種副檔名；勾選後按「套用所選關聯」即時生效，並可一併安裝檔案總管右鍵選單。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5">
-              <img src="assets/shots/options-assoc.png" alt="8-Zip 選項的檔案關聯分頁，清單以 6 大分類分組" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left" data-cat="ui" data-src="assets/shots/options-assoc.png" data-title="選項 → 檔案關聯" data-caption="6 大分類、28 種副檔名；勾選後按「套用所選關聯」即時生效，並可一併安裝檔案總管右鍵選單。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3">
+              <img src="assets/shots/options-assoc.png" alt="8-Zip 選項的檔案關聯分頁，清單以 6 大分類分組" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">選項 → 檔案關聯</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">常用壓縮檔／光碟映像／TAR／單檔壓縮／套件與容器／其他封存</p>
+              <p class="text-xs text-base-content/60">常用壓縮檔／光碟映像／TAR／單檔壓縮／套件與容器／其他封存</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal" data-cat="dialog" data-src="assets/shots/create.png" data-title="建立壓縮檔" data-caption="11 種建立格式：ZIP、7Z、TAR 系列與單檔 GZ／BZ2／XZ／ZST；ZIP 可選舊字碼頁，ZIP／7Z 支援密碼。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5">
-              <img src="assets/shots/create.png" alt="8-Zip 建立壓縮檔對話框截圖" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left" data-cat="dialog" data-src="assets/shots/create.png" data-title="建立壓縮檔" data-caption="11 種建立格式：ZIP、7Z、TAR 系列與單檔 GZ／BZ2／XZ／ZST；ZIP 可選舊字碼頁，ZIP／7Z 支援密碼。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3">
+              <img src="assets/shots/create.png" alt="8-Zip 建立壓縮檔對話框截圖" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">建立壓縮檔</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">格式、等級、舊字碼頁與密碼一次設定</p>
+              <p class="text-xs text-base-content/60">格式、等級、舊字碼頁與密碼一次設定</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal" data-cat="dialog" data-src="assets/shots/extract-dialog.png" data-title="解壓縮對話框" data-caption="「解壓縮到以壓縮檔名稱命名的資料夾」預設開啟，切換與手動編輯目的地會雙向同步，並記住上次選擇。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5">
-              <img src="assets/shots/extract-dialog.png" alt="8-Zip 解壓縮檔案對話框截圖" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left" data-cat="dialog" data-src="assets/shots/extract-dialog.png" data-title="解壓縮對話框" data-caption="「解壓縮到以壓縮檔名稱命名的資料夾」預設開啟，切換與手動編輯目的地會雙向同步，並記住上次選擇。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3">
+              <img src="assets/shots/extract-dialog.png" alt="8-Zip 解壓縮檔案對話框截圖" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">解壓縮對話框</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">同名子資料夾選項・覆寫方式・完成後開啟</p>
+              <p class="text-xs text-base-content/60">同名子資料夾選項・覆寫方式・完成後開啟</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal" data-cat="dialog" data-src="assets/shots/extract-done.png" data-title="解壓縮完成對話框" data-caption="自訂結果對話框顯示檔案數、大小與目的地；按「打開資料夾」立即以檔案總管開啟，或按「關閉」只關閉視窗。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5">
-              <img src="assets/shots/extract-done.png" alt="8-Zip 解壓縮完成對話框，包含打開資料夾與關閉按鈕" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left" data-cat="dialog" data-src="assets/shots/extract-done.png" data-title="解壓縮完成對話框" data-caption="自訂結果對話框顯示檔案數、大小與目的地；按「打開資料夾」立即以檔案總管開啟，或按「關閉」只關閉視窗。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3">
+              <img src="assets/shots/extract-done.png" alt="8-Zip 解壓縮完成對話框，包含打開資料夾與關閉按鈕" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">解壓縮完成對話框</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">「打開資料夾」按鈕，不用再自己找路徑</p>
+              <p class="text-xs text-base-content/60">「打開資料夾」按鈕，不用再自己找路徑</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal" data-cat="dialog" data-src="assets/shots/benchmark.png" data-title="效能測試" data-caption="工具 → 效能測試：以 32 MB 混合資料實測 ZIP／7Z／TAR／TAR.GZ 的壓縮與解壓縮速度，測試檔自動清除。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5">
-              <img src="assets/shots/benchmark.png" alt="8-Zip 效能測試結果訊息方塊截圖" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left" data-cat="dialog" data-src="assets/shots/benchmark.png" data-title="效能測試" data-caption="工具 → 效能測試：以 32 MB 混合資料實測 ZIP／7Z／TAR／TAR.GZ 的壓縮與解壓縮速度，測試檔自動清除。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3">
+              <img src="assets/shots/benchmark.png" alt="8-Zip 效能測試結果訊息方塊截圖" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">效能測試</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">建立與解壓縮速度、壓縮率一目了然</p>
+              <p class="text-xs text-base-content/60">建立與解壓縮速度、壓縮率一目了然</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal sm:col-span-2" data-cat="dialog" data-src="assets/shots/codepage-menu.png" data-title="字碼頁快顯選單" data-caption="工具列「字碼頁」按鈕開啟分組快顯選單，最上方顯示目前自動偵測結果，支援 ZIP 與 LHA／LZH。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5 sm:aspect-[16/9]">
-              <img src="assets/shots/codepage-menu.png" alt="8-Zip 字碼頁快顯選單截圖" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left sm:col-span-2" data-cat="dialog" data-src="assets/shots/codepage-menu.png" data-title="字碼頁快顯選單" data-caption="工具列「字碼頁」按鈕開啟分組快顯選單，最上方顯示目前自動偵測結果，支援 ZIP 與 LHA／LZH。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3 sm:aspect-[16/9]">
+              <img src="assets/shots/codepage-menu.png" alt="8-Zip 字碼頁快顯選單截圖" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">字碼頁快顯選單</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">自動偵測結果＋13 種以上手動編碼選項</p>
+              <p class="text-xs text-base-content/60">自動偵測結果＋13 種以上手動編碼選項</p>
             </div>
           </button>
 
-          <button type="button" class="shot-card group card border border-base-300/70 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl reveal" data-cat="shell" data-src="assets/shots/explorer-menu.png" data-title="Windows 檔案總管右鍵選單" data-caption="右鍵選單最上方是「8-Zip」壓縮子選單；壓縮檔另有「使用 8-Zip 開啟」、「解壓縮至此／至同名資料夾／至…」、「測試壓縮檔」等頂層動詞（Windows 11 位於「顯示更多選項」）。">
-            <figure class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-base-200/70 p-2.5">
-              <img src="assets/shots/explorer-menu.png" alt="Windows 檔案總管右鍵選單中的 8-Zip 整合項目" class="max-h-full max-w-full rounded-lg object-contain shadow-sm" />
+          <button type="button" class="shot-card card overflow-hidden border border-base-300 bg-base-100 text-left" data-cat="shell" data-src="assets/shots/explorer-menu.png" data-title="Windows 檔案總管右鍵選單" data-caption="右鍵選單最上方是「8-Zip」壓縮子選單；壓縮檔另有「使用 8-Zip 開啟」、「解壓縮至此／至同名資料夾／至…」、「測試壓縮檔」等頂層動詞（Windows 11 位於「顯示更多選項」）。">
+            <figure class="flex aspect-[4/3] items-center justify-center bg-base-200 p-3">
+              <img src="assets/shots/explorer-menu.png" alt="Windows 檔案總管右鍵選單中的 8-Zip 整合項目" class="max-h-full max-w-full rounded-box object-contain" />
             </figure>
-            <div class="card-body gap-1 p-4 pt-3">
+            <div class="card-body gap-1 p-4">
               <h3 class="text-sm font-bold">檔案總管右鍵選單</h3>
-              <p class="text-xs leading-relaxed text-base-content/60">8-Zip 壓縮子選單＋五個壓縮檔專屬動詞</p>
+              <p class="text-xs text-base-content/60">8-Zip 壓縮子選單＋五個壓縮檔專屬動詞</p>
             </div>
           </button>
         </div>
@@ -668,131 +595,122 @@
     </section>
 
     <!-- ===================== QUICK START STEPS ===================== -->
-    <section class="pb-6 pt-2 sm:pb-10">
-      <div class="container-page">
-        <div class="reveal rounded-3xl border border-base-300/70 bg-base-200/50 px-6 py-8 sm:px-10">
-          <ul class="steps steps-vertical w-full lg:steps-horizontal">
-            <li class="step step-primary">
-              <div class="pr-2 text-left lg:pt-5">
-                <p class="text-sm font-bold">下載並執行</p>
-                <p class="mt-1 text-xs leading-relaxed text-base-content/60">免安裝單一 <code class="rounded bg-base-200 px-1 py-0.5">8zip.exe</code>，雙擊即可使用。</p>
-              </div>
-            </li>
-            <li class="step step-primary">
-              <div class="pr-2 text-left lg:pt-5">
-                <p class="text-sm font-bold">開啟或拖放</p>
-                <p class="mt-1 text-xs leading-relaxed text-base-content/60">把壓縮檔拖進視窗即解壓縮；拖入檔案或資料夾即開啟建立壓縮檔。</p>
-              </div>
-            </li>
-            <li class="step step-primary">
-              <div class="pr-2 text-left lg:pt-5">
-                <p class="text-sm font-bold">設定關聯（可選）</p>
-                <p class="mt-1 text-xs leading-relaxed text-base-content/60">選項 → 檔案關聯，勾選類型並按「套用所選關聯」。</p>
-              </div>
-            </li>
-            <li class="step step-primary">
-              <div class="pr-2 text-left lg:pt-5">
-                <p class="text-sm font-bold">開始整理</p>
-                <p class="mt-1 text-xs leading-relaxed text-base-content/60">用右鍵選單壓縮、解壓縮、測試，或開啟工具 → 效能測試。</p>
-              </div>
-            </li>
-          </ul>
+    <section class="py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body px-5 py-6 sm:px-8 sm:py-8">
+            <ul class="steps steps-vertical w-full lg:steps-horizontal">
+              <li class="step step-primary">
+                <div class="pr-2 text-left lg:pt-5">
+                  <p class="text-sm font-bold">下載並執行</p>
+                  <p class="mt-1 text-xs leading-relaxed text-base-content/60">免安裝單一 <code class="rounded-box bg-base-200 px-1 py-0.5">8zip.exe</code>，雙擊即可使用。</p>
+                </div>
+              </li>
+              <li class="step step-primary">
+                <div class="pr-2 text-left lg:pt-5">
+                  <p class="text-sm font-bold">開啟或拖放</p>
+                  <p class="mt-1 text-xs leading-relaxed text-base-content/60">把壓縮檔拖進視窗即解壓縮；拖入檔案或資料夾即開啟建立壓縮檔。</p>
+                </div>
+              </li>
+              <li class="step step-primary">
+                <div class="pr-2 text-left lg:pt-5">
+                  <p class="text-sm font-bold">設定關聯（可選）</p>
+                  <p class="mt-1 text-xs leading-relaxed text-base-content/60">選項 → 檔案關聯，勾選類型並按「套用所選關聯」。</p>
+                </div>
+              </li>
+              <li class="step step-primary">
+                <div class="pr-2 text-left lg:pt-5">
+                  <p class="text-sm font-bold">開始整理</p>
+                  <p class="mt-1 text-xs leading-relaxed text-base-content/60">用右鍵選單或拖放壓縮、解壓縮、測試，也可以開啟工具 → 效能測試。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================== DOWNLOAD ===================== -->
-    <section id="download" class="pb-20 pt-10 sm:pb-28 sm:pt-14">
-      <div class="container-page">
-        <div class="reveal relative overflow-hidden rounded-[2rem] bg-neutral text-neutral-content shadow-2xl">
-          <!-- glow decorations -->
-          <div class="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-primary/40 blur-3xl" aria-hidden="true"></div>
-          <div class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-accent/25 blur-3xl" aria-hidden="true"></div>
-          <div class="pointer-events-none absolute right-1/3 top-1/2 h-56 w-56 rounded-full bg-secondary/20 blur-3xl" aria-hidden="true"></div>
-          <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 42px 42px;" aria-hidden="true"></div>
-
-          <div class="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12 lg:p-14">
+    <section id="download" class="pb-16 sm:pb-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="card bg-neutral text-neutral-content shadow-lg">
+          <div class="card-body gap-8 p-6 sm:p-10 lg:grid lg:grid-cols-[1.12fr_0.88fr] lg:gap-12 lg:p-12">
             <div>
-              <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-white/90">
-                <span class="inline-block h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                Download · 免費下載
-              </span>
-              <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">
+              <span class="badge badge-secondary">免費下載</span>
+              <h2 class="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 準備好換走又慢又佔資源的<br class="hidden sm:block" />壓縮工具了嗎？
               </h2>
               <p class="mt-4 max-w-xl text-sm leading-relaxed text-neutral-content/75 sm:text-base">
                 Windows 10／11 x64 單一執行檔，下載後直接執行即可使用。所有設定、檔案關聯與右鍵選單都儲存在目前使用者（HKCU），不需要系統管理員權限，亦可隨時在選項中還原。
               </p>
 
-              <dl class="mt-7 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
+              <dl class="mt-6 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
                 <div class="flex items-start gap-3">
-                  <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/10 text-secondary">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-box bg-neutral-content/10 text-neutral-content">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                   </span>
                   <div>
-                    <dt class="text-[11px] font-semibold uppercase tracking-wider text-neutral-content/55">版本</dt>
-                    <dd class="font-bold text-white">8-Zip 1.0</dd>
+                    <dt class="text-xs text-neutral-content/60">版本</dt>
+                    <dd class="font-semibold">8-Zip 1.0</dd>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/10 text-secondary">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-box bg-neutral-content/10 text-neutral-content">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                   </span>
                   <div>
-                    <dt class="text-[11px] font-semibold uppercase tracking-wider text-neutral-content/55">建置時間</dt>
-                    <dd class="font-semibold text-white">2026-12-30 03:26:56 <span class="font-normal text-neutral-content/60">(UTC+09:00)</span></dd>
+                    <dt class="text-xs text-neutral-content/60">建置時間</dt>
+                    <dd class="font-semibold">2026-12-30 03:26:56 <span class="font-normal text-neutral-content/60">(UTC+09:00)</span></dd>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/10 text-secondary">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-box bg-neutral-content/10 text-neutral-content">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
                   </span>
                   <div>
-                    <dt class="text-[11px] font-semibold uppercase tracking-wider text-neutral-content/55">檔案大小</dt>
-                    <dd class="font-semibold text-white">6.66 MB <span class="font-normal text-neutral-content/60">（6,982,656 bytes）</span></dd>
+                    <dt class="text-xs text-neutral-content/60">檔案大小</dt>
+                    <dd class="font-semibold">6.66 MB <span class="font-normal text-neutral-content/60">（6,982,656 bytes）</span></dd>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/10 text-secondary">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-box bg-neutral-content/10 text-neutral-content">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
                   </span>
                   <div>
-                    <dt class="text-[11px] font-semibold uppercase tracking-wider text-neutral-content/55">系統需求</dt>
-                    <dd class="font-semibold text-white">Windows 10／11 x64 <span class="font-normal text-neutral-content/60">· 免安裝</span></dd>
+                    <dt class="text-xs text-neutral-content/60">系統需求</dt>
+                    <dd class="font-semibold">Windows 10／11 x64 <span class="font-normal text-neutral-content/60">· 免安裝</span></dd>
                   </div>
                 </div>
               </dl>
 
-              <!-- SHA-256 -->
-              <div class="mt-7">
+              <div class="mt-6">
                 <div class="mb-2 flex items-center justify-between gap-3">
-                  <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-content/55">SHA-256 校驗值</span>
-                  <button id="copy-sha" type="button" class="btn btn-ghost btn-xs gap-1.5 rounded-full text-white/85 hover:bg-white/10" data-sha="770eab39ba82c33cc858b164cb4d2d4add8573b11255ac9c8a8a5ca6b0b70c0d">
+                  <span class="text-xs text-neutral-content/60">SHA-256 校驗值</span>
+                  <button id="copy-sha" type="button" class="btn btn-ghost btn-xs text-neutral-content/80" data-sha="770eab39ba82c33cc858b164cb4d2d4add8573b11255ac9c8a8a5ca6b0b70c0d">
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                     <span id="copy-sha-label">複製</span>
                   </button>
                 </div>
-                <code class="block rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed break-all text-neutral-content/75 sm:text-xs">770eab39ba82c33cc858b164cb4d2d4add8573b11255ac9c8a8a5ca6b0b70c0d</code>
+                <code class="block rounded-box bg-neutral-content/10 px-3 py-2.5 font-mono text-[11px] leading-relaxed break-all text-neutral-content/80 sm:text-xs">770eab39ba82c33cc858b164cb4d2d4add8573b11255ac9c8a8a5ca6b0b70c0d</code>
               </div>
             </div>
 
-            <div class="flex flex-col justify-center gap-3 lg:pl-2">
-              <a href="https://github.com/abbychau/8-zip/releases/latest/download/8zip.exe" class="btn btn-secondary btn-lg h-14 w-full rounded-2xl text-base font-black shadow-xl shadow-black/20">
+            <div class="flex flex-col justify-center gap-3">
+              <a href="https://github.com/abbychau/8-zip/releases/latest/download/8zip.exe" class="btn btn-secondary btn-lg w-full">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
                 下載 8zip.exe
-                <span class="rounded-full bg-black/10 px-2 py-0.5 text-[11px] font-bold">Windows x64</span>
+                <span class="badge badge-sm">Windows x64</span>
               </a>
-              <a href="https://github.com/abbychau/8-zip/releases" target="_blank" rel="noopener" class="btn btn-outline btn-lg h-13 w-full rounded-2xl border-white/25 text-white hover:border-white hover:bg-white hover:text-neutral">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="10"/></svg>
+              <a href="https://github.com/abbychau/8-zip/releases" target="_blank" rel="noopener" class="btn btn-outline w-full border-neutral-content/40 text-neutral-content hover:border-neutral-content hover:bg-neutral-content hover:text-neutral">
                 GitHub Releases
               </a>
-              <a href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener" class="btn btn-ghost w-full rounded-2xl text-neutral-content/80 hover:bg-white/10 hover:text-white">
+              <a href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener" class="btn btn-ghost w-full text-neutral-content">
                 <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                 在 GitHub 查看專案
               </a>
 
-              <div class="mt-2 flex gap-2.5 rounded-2xl border border-warning/25 bg-warning/10 p-3.5 text-xs leading-relaxed text-neutral-content/80">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <div role="alert" class="alert alert-warning mt-2 text-left text-sm">
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
                 <span>執行檔未做程式碼簽章，Windows SmartScreen 可能會顯示「未知的發行者」提示——請按「其他資訊 → 仍要執行」，並以上方 SHA-256 核對檔案。</span>
               </div>
             </div>
@@ -802,69 +720,76 @@
     </section>
 
     <!-- ===================== FAQ ===================== -->
-    <section id="faq" class="bg-base-200/60 py-20 sm:py-28">
-      <div class="container-page">
-        <div class="grid gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
-          <div class="reveal">
-            <span class="eyebrow">FAQ · 常見問題</span>
-            <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">還有其他疑問嗎？</h2>
+    <section id="faq" class="bg-base-200 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-14">
+          <div>
+            <span class="badge badge-outline">常見問題</span>
+            <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">還有其他疑問嗎？</h2>
             <p class="mt-4 text-base leading-relaxed text-base-content/70">
               更多技術細節、完整格式對照與設計備註都在專案的 README 裡。
             </p>
-            <a href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener" class="btn btn-outline btn-sm mt-6 rounded-full">
+            <a href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener" class="btn btn-outline btn-sm mt-5">
               <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
               前往 GitHub
             </a>
           </div>
 
-          <div class="reveal reveal-delay-1 join join-vertical w-full overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm">
-            <div class="collapse collapse-arrow join-item">
+          <div class="join join-vertical w-full">
+            <div class="collapse collapse-arrow join-item border border-base-300 bg-base-100">
               <input type="radio" name="faq-accordion" checked />
               <div class="collapse-title pr-10 text-base font-bold">8-Zip 和 7-Zip、Bandizip 有何不同？</div>
               <div class="collapse-content text-sm leading-relaxed text-base-content/70">
                 <p>8-Zip 以 Rust 重寫並使用原生 Win32 控制項，沒有 Electron、WebView 或跨平台 GUI 框架；最大特色是完整的 ZIP 舊字碼頁支援——自動偵測、手動切換，建立 ZIP 時可實際以 Big5／GBK／Shift-JIS 等舊編碼寫入檔名。另外也支援 LHA、CAB、CPIO、LZMA／LZ4／Brotli、ISO 與多卷壓縮檔。</p>
               </div>
             </div>
-            <div class="collapse collapse-arrow join-item border-t border-base-300">
+            <div class="collapse collapse-arrow join-item border border-base-300 bg-base-100">
               <input type="radio" name="faq-accordion" />
               <div class="collapse-title pr-10 text-base font-bold">需要安裝或系統管理員權限嗎？</div>
               <div class="collapse-content text-sm leading-relaxed text-base-content/70">
-                <p>不需要。8-Zip 是單一免安裝執行檔（約 7 MB），所有設定存在 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">HKCU\Software\8-Zip</code>；檔案關聯與右鍵選單都以目前使用者登錄，隨時可在「選項 → 檔案關聯」取消或還原先前的預設程式。</p>
+                <p>不需要。8-Zip 是單一免安裝執行檔（約 7 MB），所有設定存在 <code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">HKCU\Software\8-Zip</code>；檔案關聯與右鍵選單都以目前使用者登錄，隨時可在「選項 → 檔案關聯」取消或還原先前的預設程式。</p>
               </div>
             </div>
-            <div class="collapse collapse-arrow join-item border-t border-base-300">
+            <div class="collapse collapse-arrow join-item border border-base-300 bg-base-100">
               <input type="radio" name="faq-accordion" />
               <div class="collapse-title pr-10 text-base font-bold">為什麼執行時 Windows 會顯示 SmartScreen 警告？</div>
               <div class="collapse-content text-sm leading-relaxed text-base-content/70">
-                <p>因為執行檔未進行程式碼簽章，Windows 可能顯示「已保護您的電腦」。請按「其他資訊 → 仍要執行」；下載區提供 SHA-256 校驗值，可在 PowerShell 以 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">Get-FileHash 8zip.exe -Algorithm SHA256</code> 核對。</p>
+                <p>因為執行檔未進行程式碼簽章，Windows 可能顯示「已保護您的電腦」。請按「其他資訊 → 仍要執行」；下載區提供 SHA-256 校驗值，可在 PowerShell 以 <code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">Get-FileHash 8zip.exe -Algorithm SHA256</code> 核對。</p>
               </div>
             </div>
-            <div class="collapse collapse-arrow join-item border-t border-base-300">
+            <div class="collapse collapse-arrow join-item border border-base-300 bg-base-100">
               <input type="radio" name="faq-accordion" />
               <div class="collapse-title pr-10 text-base font-bold">可以建立 RAR、LHA、CAB、CPIO 或 ISO 嗎？</div>
               <div class="collapse-content text-sm leading-relaxed text-base-content/70">
                 <p>不行，這些格式只提供瀏覽、解壓縮與完整性測試（ISO 為唯讀）。可建立的格式有：ZIP、7Z、TAR、TAR.GZ、TAR.BZ2、TAR.XZ、TAR.ZST，以及單一檔案的 GZ、BZ2、XZ、ZST。</p>
               </div>
             </div>
-            <div class="collapse collapse-arrow join-item border-t border-base-300">
+            <div class="collapse collapse-arrow join-item border border-base-300 bg-base-100">
+              <input type="radio" name="faq-accordion" />
+              <div class="collapse-title pr-10 text-base font-bold">可以把壓縮檔裡的檔案拖到檔案總管嗎？</div>
+              <div class="collapse-content text-sm leading-relaxed text-base-content/70">
+                <p>可以。在 8-Zip 內選取壓縮檔中的檔案或資料夾（可多選），直接拖到檔案總管視窗或桌面，8-Zip 會先把選取項目解壓縮到暫存資料夾再交給 Windows 複製；拖放期間按 Esc 可取消。檔案系統檢視中的檔案同樣可以拖出（同磁碟為移動、Ctrl 拖曳為複製）。</p>
+              </div>
+            </div>
+            <div class="collapse collapse-arrow join-item border border-base-300 bg-base-100">
               <input type="radio" name="faq-accordion" />
               <div class="collapse-title pr-10 text-base font-bold">APK 可以安裝或查看套件資訊嗎？</div>
               <div class="collapse-content text-sm leading-relaxed text-base-content/70">
-                <p>APK 本質是 ZIP，8-Zip 可以直接開啟、瀏覽、解壓縮與測試（XAPK／APKS 同理）；目前不會解析二進位 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">AndroidManifest.xml</code>，也不提供安裝功能。CRX 則會略過 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">Cr24</code> 標頭後讀取內部 ZIP。</p>
+                <p>APK 本質是 ZIP，8-Zip 可以直接開啟、瀏覽、解壓縮與測試（XAPK／APKS 同理）；目前不會解析二進位 <code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">AndroidManifest.xml</code>，也不提供安裝功能。CRX 則會略過 <code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">Cr24</code> 標頭後讀取內部 ZIP。</p>
               </div>
             </div>
-            <div class="collapse collapse-arrow join-item border-t border-base-300">
+            <div class="collapse collapse-arrow join-item border border-base-300 bg-base-100">
               <input type="radio" name="faq-accordion" />
               <div class="collapse-title pr-10 text-base font-bold">支援哪些介面語言？</div>
               <div class="collapse-content text-sm leading-relaxed text-base-content/70">
                 <p>繁體中文、English、简体中文、日本語四種，可在「選項 → 一般 → 語言」即時切換；主視窗選單、工具列、對話框、狀態列與檔案總管右鍵選單文字都會跟隨新語言。</p>
               </div>
             </div>
-            <div class="collapse collapse-arrow join-item border-t border-base-300">
+            <div class="collapse collapse-arrow join-item border border-base-300 bg-base-100">
               <input type="radio" name="faq-accordion" />
               <div class="collapse-title pr-10 text-base font-bold">多卷壓縮檔要怎樣放？</div>
               <div class="collapse-content text-sm leading-relaxed text-base-content/70">
-                <p>把全部分卷放在同一資料夾即可：<code class="rounded bg-base-200 px-1 py-0.5 text-xs">.zip.001</code>／<code class="rounded bg-base-200 px-1 py-0.5 text-xs">.7z.001</code>／<code class="rounded bg-base-200 px-1 py-0.5 text-xs">.tar.gz.001</code> 或 WinRAR 的 <code class="rounded bg-base-200 px-1 py-0.5 text-xs">.part1.rar</code>、<code class="rounded bg-base-200 px-1 py-0.5 text-xs">.part2.rar</code>…，開啟任何一卷都會自動從第一卷開始接續。</p>
+                <p>把全部分卷放在同一資料夾即可：<code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">.zip.001</code>／<code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">.7z.001</code>／<code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">.tar.gz.001</code> 或 WinRAR 的 <code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">.part1.rar</code>、<code class="rounded-box bg-base-200 px-1 py-0.5 text-xs">.part2.rar</code>…，開啟任何一卷都會自動從第一卷開始接續。</p>
               </div>
             </div>
           </div>
@@ -875,55 +800,49 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="border-t border-base-300 bg-base-100">
-    <div class="container-page py-14">
-      <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
-        <div>
-          <a href="#top" class="flex items-center gap-2.5">
-            <img src="assets/brand/logo.png" alt="" width="40" height="40" class="h-10 w-10 rounded-xl shadow-sm" />
-            <span class="text-xl font-black tracking-tight">8-Zip</span>
-          </a>
-          <p class="mt-4 max-w-xs text-sm leading-relaxed text-base-content/65">
-            Windows 原生萬用壓縮／解壓縮工具。以 Rust 與真正的 Win32 控制項從零打造，沒有 Electron、沒有 WebView。
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="badge badge-outline badge-sm border-base-300">Rust</span>
-            <span class="badge badge-outline badge-sm border-base-300">Win32</span>
-            <span class="badge badge-outline badge-sm border-base-300">MIT License</span>
-          </div>
+    <div class="footer sm:footer-horizontal mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <aside class="max-w-xs">
+        <a href="#top" class="flex items-center gap-2">
+          <img src="assets/brand/logo.png" alt="" width="40" height="40" class="h-10 w-10" />
+          <span class="text-xl font-bold">8-Zip</span>
+        </a>
+        <p class="mt-3 text-sm leading-relaxed text-base-content/65">
+          Windows 原生萬用壓縮／解壓縮工具。以 Rust 與真正的 Win32 控制項從零打造，沒有 Electron、沒有 WebView。
+        </p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span class="badge badge-outline badge-sm">Rust</span>
+          <span class="badge badge-outline badge-sm">Win32</span>
+          <span class="badge badge-outline badge-sm">MIT License</span>
         </div>
+      </aside>
 
-        <div>
-          <h3 class="footer-title">產品</h3>
-          <ul class="mt-3 space-y-2 text-sm text-base-content/65">
-            <li><a class="link link-hover hover:text-primary" href="#features">功能特色</a></li>
-            <li><a class="link link-hover hover:text-primary" href="#codepage">舊字碼頁</a></li>
-            <li><a class="link link-hover hover:text-primary" href="#formats">支援格式</a></li>
-            <li><a class="link link-hover hover:text-primary" href="#screens">畫面預覽</a></li>
-          </ul>
-        </div>
+      <nav>
+        <h6 class="footer-title">產品</h6>
+        <a class="link link-hover" href="#features">功能特色</a>
+        <a class="link link-hover" href="#codepage">舊字碼頁</a>
+        <a class="link link-hover" href="#formats">支援格式</a>
+        <a class="link link-hover" href="#screens">畫面預覽</a>
+      </nav>
 
-        <div>
-          <h3 class="footer-title">資源</h3>
-          <ul class="mt-3 space-y-2 text-sm text-base-content/65">
-            <li><a class="link link-hover hover:text-primary" href="#download">下載 8zip.exe</a></li>
-            <li><a class="link link-hover hover:text-primary" href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener">GitHub 專案</a></li>
-            <li><a class="link link-hover hover:text-primary" href="https://github.com/abbychau/8-zip/releases" target="_blank" rel="noopener">Releases</a></li>
-            <li><a class="link link-hover hover:text-primary" href="#faq">常見問題</a></li>
-          </ul>
-        </div>
+      <nav>
+        <h6 class="footer-title">資源</h6>
+        <a class="link link-hover" href="#download">下載 8zip.exe</a>
+        <a class="link link-hover" href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener">GitHub 專案</a>
+        <a class="link link-hover" href="https://github.com/abbychau/8-zip/releases" target="_blank" rel="noopener">Releases</a>
+        <a class="link link-hover" href="#faq">常見問題</a>
+      </nav>
 
-        <div>
-          <h3 class="footer-title">版本資訊</h3>
-          <ul class="mt-3 space-y-2 text-sm text-base-content/65">
-            <li>版本 <span class="font-semibold text-base-content">1.0</span></li>
-            <li>建置時間 <span class="font-mono text-xs text-base-content/80">2026-12-30 03:26:56</span><br /><span class="text-xs text-base-content/50">(UTC+09:00)</span></li>
-            <li>大小 <span class="text-base-content/80">6.66 MB</span></li>
-            <li>平台 <span class="text-base-content/80">Windows 10／11 x64</span></li>
-          </ul>
-        </div>
-      </div>
+      <nav>
+        <h6 class="footer-title">版本資訊</h6>
+        <span>版本 <span class="font-semibold text-base-content">1.0</span></span>
+        <span>建置時間 <span class="font-mono text-xs">2026-12-30 03:26:56</span> <span class="text-xs">(UTC+09:00)</span></span>
+        <span>大小 <span class="text-base-content/80">6.66 MB</span></span>
+        <span>平台 <span class="text-base-content/80">Windows 10／11 x64</span></span>
+      </nav>
+    </div>
 
-      <div class="mt-12 flex flex-col gap-3 border-t border-base-300 pt-6 text-xs text-base-content/55 sm:flex-row sm:items-center sm:justify-between">
+    <div class="border-t border-base-300">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-base-content/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <p>© 2026 8-Zip Project · 以 Rust 與原生 Win32 打造</p>
         <p>網頁以 <a class="link link-hover font-semibold text-primary" href="https://daisyui.com" target="_blank" rel="noopener">daisyUI</a> + Tailwind CSS 設計</p>
       </div>
@@ -932,13 +851,13 @@
 
   <!-- ===================== SCREENSHOT MODAL ===================== -->
   <dialog id="shot-modal" class="modal modal-bottom sm:modal-middle">
-    <div class="modal-box max-w-5xl bg-base-100 p-3 sm:p-4">
+    <div class="modal-box max-w-5xl p-3 sm:p-4">
       <form method="dialog">
         <button class="btn btn-circle btn-ghost btn-sm absolute right-3 top-3 z-10" aria-label="關閉預覽">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </form>
-      <figure class="flex max-h-[70vh] items-center justify-center overflow-hidden rounded-xl bg-base-200">
+      <figure class="flex max-h-[70vh] items-center justify-center overflow-hidden rounded-box bg-base-200">
         <img id="shot-modal-img" alt="" class="max-h-[70vh] w-auto max-w-full object-contain" />
       </figure>
       <div class="px-1 pb-1 pt-3">
