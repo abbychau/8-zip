@@ -35,7 +35,7 @@
     (function () {
       try {
         var stored = localStorage.getItem('8zip-theme');
-        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var theme = stored === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
     })();
@@ -57,7 +57,6 @@
 
       <nav class="navbar-center hidden lg:flex" aria-label="主要導覽">
         <ul class="menu menu-horizontal px-1 text-sm">
-          <li><a href="#features">功能</a></li>
           <li><a href="#codepage">舊字碼頁</a></li>
           <li><a href="#formats">格式</a></li>
           <li><a href="#screens">畫面</a></li>
@@ -84,7 +83,6 @@
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </div>
           <ul tabindex="0" class="menu dropdown-content z-[60] mt-3 w-52 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
-            <li><a href="#features">功能</a></li>
             <li><a href="#codepage">舊字碼頁</a></li>
             <li><a href="#formats">格式</a></li>
             <li><a href="#screens">畫面</a></li>
@@ -102,9 +100,9 @@
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:px-8">
         <div>
           <h1 class="text-5xl font-bold tracking-tight sm:text-6xl">8-Zip</h1>
-          <p class="mt-3 text-xl font-medium sm:text-2xl">Windows 原生壓縮與解壓縮工具</p>
+          <p class="mt-3 text-xl font-medium sm:text-2xl">Windows Native 壓縮與解壓縮工具</p>
           <p class="mt-4 max-w-lg leading-relaxed text-base-content/70">
-            免安裝單一執行檔。支援 ZIP、7Z、RAR、TAR、ISO、LHA、CAB、CPIO 等 20+ 種格式，以及 Big5、Shift-JIS 等舊字碼頁 ZIP 檔名。
+            單exe 綠色版。支援 ZIP、7Z、RAR、TAR、ISO、LHA、CAB、CPIO 等 20+ 種格式，以及 Big5、Shift-JIS 等舊字碼頁 ZIP 檔名。
           </p>
           <div class="mt-6 flex flex-wrap gap-3">
             <a href="#download" class="btn btn-primary">下載 8-Zip</a>
@@ -139,56 +137,19 @@
       </div>
     </section>
 
-    <!-- ===================== FEATURES ===================== -->
-    <section id="features" class="py-16 sm:py-24">
-      <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[15rem_1fr] lg:gap-16 lg:px-8">
-        <div>
-          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">功能</h2>
-          <p class="mt-3 text-sm leading-relaxed text-base-content/60">一個免安裝的單一執行檔，設定存在目前使用者登錄。</p>
-        </div>
-
-        <dl class="divide-y divide-base-300 border-t border-base-300">
-          <div class="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <dt class="font-semibold">原生 Win32 介面</dt>
-            <dd class="leading-relaxed text-base-content/70">沒有 Electron、沒有 WebView。工具列、清單、選單與對話框都是原生控制項，支援高 DPI。</dd>
-          </div>
-          <div class="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <dt class="font-semibold">舊字碼頁 ZIP</dt>
-            <dd class="leading-relaxed text-base-content/70">自動偵測 Big5、GBK、Shift-JIS、EUC-KR 等編碼，也可從工具列手動切換；建立 ZIP 時能寫入舊字碼頁。</dd>
-          </div>
-          <div class="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <dt class="font-semibold">20+ 種格式</dt>
-            <dd class="leading-relaxed text-base-content/70">ZIP、7Z、RAR（含多卷）、TAR 系列、ISO、LHA、CAB、CPIO、LZMA、LZ4、Brotli；APK、JAR、EPUB 等 ZIP 容器直接開。</dd>
-          </div>
-          <div class="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <dt class="font-semibold">建立壓縮檔</dt>
-            <dd class="leading-relaxed text-base-content/70">ZIP、7Z 支援 AES-256；另有 TAR、TAR.GZ、TAR.BZ2、TAR.XZ、TAR.ZST，以及單檔 GZ、BZ2、XZ、ZST。</dd>
-          </div>
-          <div class="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <dt class="font-semibold">檔案關聯與右鍵選單</dt>
-            <dd class="leading-relaxed text-base-content/70">在選項內勾選 28 種副檔名，按一次即套用；可同時加入檔案總管右鍵選單。</dd>
-          </div>
-          <div class="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <dt class="font-semibold">拖放與多卷</dt>
-            <dd class="leading-relaxed text-base-content/70">把壓縮檔拖進視窗即解壓縮，選取的檔案可拖出到檔案總管。.zip.001、.7z.001、.part1.rar 等分卷自動接續。</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
     <!-- ===================== CODE PAGES ===================== -->
     <section id="codepage" class="bg-base-200 py-16 sm:py-24">
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">看得懂 Big5、Shift-JIS 的 ZIP 檔名</h2>
+          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">支援 Big5、Shift-JIS等的 ZIP 內容</h2>
           <p class="mt-4 leading-relaxed text-base-content/70">
-            沒有 UTF-8 旗標的 ZIP 檔名是原始位元組。8-Zip 會自動判斷編碼，也可以從工具列手動切換，ZIP 與 LHA／LZH 都適用。
+            沒有 UTF-8 Flag 時 8-Zip 會自動判斷編碼，也可以從工具列手動切換，適用於ZIP 與 LHA／LZH。
           </p>
           <p class="mt-3 text-sm leading-relaxed text-base-content/70">
-            建立 ZIP 時可選擇舊字碼頁寫入檔名，不設 UTF-8 旗標，舊版 Windows 也能正確顯示。
+            建立 ZIP 時可選擇舊字碼頁寫入檔名以兼容舊版 Windows 軟體。
           </p>
           <p class="mt-5 text-sm leading-relaxed text-base-content/55">
-            Big5 (CP950)、GBK (CP936)、Shift-JIS (CP932)、EUC-KR (CP949)、GB18030、EUC-JP、CP866、Windows-1252、CP1250、CP874、CP437、系統 ANSI
+            字碼頁：Big5 (CP950)、GBK (CP936)、Shift-JIS (CP932)、EUC-KR (CP949)、GB18030、EUC-JP、CP866、Windows-1252、CP1250、CP874、CP437、系統 ANSI
           </p>
         </div>
 
@@ -204,7 +165,6 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">支援格式</h2>
-          <p class="mt-3 text-sm leading-relaxed text-base-content/60">以檔案內容優先辨識格式，不單靠副檔名。</p>
         </div>
 
         <div class="mt-8 overflow-x-auto">
@@ -214,82 +174,70 @@
                 <th class="w-[40%] pl-0">格式</th>
                 <th class="text-center whitespace-nowrap">解壓縮／測試</th>
                 <th class="text-center whitespace-nowrap">建立</th>
-                <th class="pr-0">說明</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="pl-0"><span class="font-medium">ZIP</span> <span class="text-sm text-base-content/55">ZIPX、APK、JAR、EPUB、CBZ、XPI、IPA、CRX</span></td>
+                <td class="pl-0"><span class="font-medium">ZIP</span> <span class="text-sm text-base-content/55">ZIPX、APK、JAR、EPUB、CBZ、XPI、IPA、CRX、等 *</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center">可</td>
-                <td class="pr-0 text-sm text-base-content/70">AES-256、舊字碼頁；CRX 略過 Cr24 標頭</td>
               </tr>
               <tr>
                 <td class="pl-0"><span class="font-medium">7Z</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center">可</td>
-                <td class="pr-0 text-sm text-base-content/70">LZMA／LZMA2、AES-256（含標頭加密）</td>
               </tr>
               <tr>
                 <td class="pl-0"><span class="font-medium">RAR</span> <span class="text-sm text-base-content/55">含多卷 .partN.rar</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="pr-0 text-sm text-base-content/70">RAR4／RAR5、加密檔頭與內容</td>
               </tr>
               <tr>
                 <td class="pl-0"><span class="font-medium">TAR</span> <span class="text-sm text-base-content/55">TAR.GZ、TAR.BZ2、TAR.XZ、TAR.ZST</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center">可</td>
-                <td class="pr-0 text-sm text-base-content/70">五種皆可建立</td>
               </tr>
               <tr>
-                <td class="pl-0"><span class="font-medium">GZ／BZ2／XZ／ZST</span> <span class="text-sm text-base-content/55">單檔</span></td>
+                <td class="pl-0"><span class="font-medium">GZ／BZ2／XZ／ZST</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center">可</td>
-                <td class="pr-0 text-sm text-base-content/70">建立保留完整原檔名</td>
               </tr>
               <tr>
-                <td class="pl-0"><span class="font-medium">LZMA／LZ4／Brotli</span> <span class="text-sm text-base-content/55">單檔</span></td>
+                <td class="pl-0"><span class="font-medium">LZMA／LZ4／Brotli</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="pr-0 text-sm text-base-content/70">LZMA-Alone、LZ4 Frame、Brotli</td>
               </tr>
               <tr>
                 <td class="pl-0"><span class="font-medium">LHA／LZH</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="pr-0 text-sm text-base-content/70">舊字碼頁檔名、CRC-16</td>
               </tr>
               <tr>
                 <td class="pl-0"><span class="font-medium">CAB</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="pr-0 text-sm text-base-content/70">未壓縮、MSZIP、LZX（Quantum 僅列出）</td>
               </tr>
               <tr>
                 <td class="pl-0"><span class="font-medium">CPIO</span> <span class="text-sm text-base-content/55">含 .gz／.bz2／.xz／.zst</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="pr-0 text-sm text-base-content/70">newc、crc、odc</td>
               </tr>
               <tr>
-                <td class="pl-0"><span class="font-medium">ISO</span> <span class="text-sm text-base-content/55">唯讀</span></td>
+                <td class="pl-0"><span class="font-medium">ISO</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="pr-0 text-sm text-base-content/70">ISO 9660、Joliet、Rock Ridge</td>
               </tr>
               <tr>
                 <td class="pl-0"><span class="font-medium">多卷</span> <span class="text-sm text-base-content/55">.zip.001、.7z.001、.tar.*.001、.partN.rar</span></td>
                 <td class="text-center">可</td>
                 <td class="text-center"><span class="text-base-content/35">—</span></td>
-                <td class="pr-0 text-sm text-base-content/70">開啟任一分卷自動接續</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <p class="mt-4 text-xs leading-relaxed text-base-content/55">
-          以 PK 檔頭建立的 ZIP 容器（DOCX、XLSX、PPTX、ODT、XAPK、APKS 等）同樣可直接開啟與解壓縮。未支援建立 RAR、LHA、CAB、CPIO、ISO、LZMA、LZ4、Brotli。
+          * 以 PK 檔頭建立的 ZIP 容器（DOCX、XLSX、PPTX、ODT、XAPK、APKS 等）同樣可直接開啟與解壓縮。
         </p>
       </div>
     </section>
@@ -396,11 +344,12 @@
           </div>
           <div class="collapse collapse-plus">
             <input type="radio" name="faq-accordion" />
-            <div class="collapse-title px-0 text-base font-semibold">可以建立 RAR、ISO 或 LHA 嗎？</div>
+            <div class="collapse-title px-0 text-base font-semibold">可以在檔案總管使用右鍵選單嗎？</div>
             <div class="collapse-content px-0 text-sm leading-relaxed text-base-content/70">
-              <p>不行。RAR、LHA、CAB、CPIO 與 ISO 僅供瀏覽、解壓縮與測試。可建立 ZIP、7Z、TAR 系列與單檔 GZ、BZ2、XZ、ZST。</p>
+              <p>可以。在檔案總管中右鍵點擊壓縮檔、檔案、或資料夾，即可看到 8-Zip 的選項。</p>
             </div>
           </div>
+          
           <div class="collapse collapse-plus">
             <input type="radio" name="faq-accordion" />
             <div class="collapse-title px-0 text-base font-semibold">可以把壓縮檔裡的檔案拖到檔案總管嗎？</div>
@@ -417,16 +366,9 @@
           </div>
           <div class="collapse collapse-plus">
             <input type="radio" name="faq-accordion" />
-            <div class="collapse-title px-0 text-base font-semibold">APK 可以安裝或查看套件資訊嗎？</div>
-            <div class="collapse-content px-0 text-sm leading-relaxed text-base-content/70">
-              <p>不行。APK、JAR、EPUB 等以 ZIP 開啟，可瀏覽與解壓縮，不提供安裝，也不會解析 AndroidManifest.xml。</p>
-            </div>
-          </div>
-          <div class="collapse collapse-plus">
-            <input type="radio" name="faq-accordion" />
             <div class="collapse-title px-0 text-base font-semibold">有哪幾種介面語言？</div>
             <div class="collapse-content px-0 text-sm leading-relaxed text-base-content/70">
-              <p>繁體中文、English、简体中文、日本語，在選項中即時切換。</p>
+              <p>繁體中文、English、简体中文、日本語。</p>
             </div>
           </div>
         </div>
@@ -439,7 +381,6 @@
     <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-base-content/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
       <p>© 2026 8-Zip Project · MIT License</p>
       <nav class="flex flex-wrap gap-x-5 gap-y-2">
-        <a class="link link-hover" href="#features">功能</a>
         <a class="link link-hover" href="#formats">格式</a>
         <a class="link link-hover" href="#download">下載</a>
         <a class="link link-hover" href="https://github.com/abbychau/8-zip" target="_blank" rel="noopener">GitHub</a>
